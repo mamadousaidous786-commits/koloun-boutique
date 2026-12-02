@@ -18,12 +18,13 @@ import Boutique from './pages/Boutique';
 import Compte from './pages/Compte';
 import Messages from './pages/Messages';
 import ConnexionGoogle from './pages/ConnexionGoogle';
+import { pageVue } from './pixel';
 
 const Routeur = ROUTEUR_HASH ? HashRouter : BrowserRouter;
 
 function RemonterEnHaut() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); pageVue(pathname); }, [pathname]); // + Meta Pixel : une page vue
   return null;
 }
 

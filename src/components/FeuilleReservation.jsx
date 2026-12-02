@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useBoutique } from '../store';
 import { gnf } from '../utils';
+import { reservationEnvoyee } from '../pixel';
 import { IcoFermer } from './Icones';
 
 // Réservation : le client (connecté) met des articles du stock de côté et passe les payer à la boutique.
@@ -53,6 +54,7 @@ export default function FeuilleReservation({ ouverte, onFermer, lignes }) {
       if (r.compte) setCompte({ ...compte, compte: r.compte });
       viderLignes(stock.map((l) => l.cle));
       onFermer();
+      reservationEnvoyee(r.numero, stock, r.total ?? total); // Meta Pixel
       notifier(`Réservation ${r.numero} envoyée à la boutique`);
       naviguer(`/compte?onglet=reservations&reservee=${encodeURIComponent(r.numero)}`);
     } catch (err) {

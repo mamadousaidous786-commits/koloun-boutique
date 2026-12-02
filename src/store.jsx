@@ -1,3 +1,4 @@
+import { ajoutPanier } from './pixel';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { lire, ecrire } from './utils';
 
@@ -40,6 +41,7 @@ export function FournisseurBoutique({ children }) {
 
   // Une ligne = un article précis (taille de stock, ou paire spéciale + pointure)
   const ajouter = useCallback((ligne) => {
+    ajoutPanier(ligne); // Meta Pixel
     const cle = ligne.source === 'speciale' ? `s-${ligne.special_id}-${ligne.taille || ''}` : `t-${ligne.produit_taille_id}`;
     setPanier((p) => {
       const existe = p.find((l) => l.cle === cle);

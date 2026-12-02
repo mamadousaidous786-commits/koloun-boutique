@@ -1,3 +1,4 @@
+import { commandeEnvoyee, debutCommande } from '../pixel';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
@@ -31,6 +32,8 @@ export default function FeuilleCommande({ ouverte, onFermer, lignes, onEnvoye })
     return () => { document.removeEventListener('keydown', echap); document.body.classList.remove('fige'); };
   }, [ouverte, onFermer, compte]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Meta Pixel : début de commande (à l'ouverture)
+  useEffect(() => { if (ouverte && lignes.length) debutCommande(lignes); }, [ouverte]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!ouverte) return null;
   const total = lignes.reduce((s, l) => s + l.prix * l.quantite, 0);
 
@@ -54,6 +57,7 @@ export default function FeuilleCommande({ ouverte, onFermer, lignes, onEnvoye })
       viderLignes(lignes.map((l) => l.cle).filter(Boolean));
       onEnvoye?.();
       onFermer();
+      commandeEnvoyee(r.reference, lignes, r.total ?? total); // Meta Pixel : vente
       notifier(`Commande ${r.reference} envoyée à la boutique`);
       naviguer(`/compte?onglet=attente&nouvelle=${encodeURIComponent(r.reference)}`);
     } catch (err) {

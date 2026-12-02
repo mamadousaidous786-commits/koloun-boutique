@@ -7,6 +7,7 @@ import Vue3D from '../components/Vue3D';
 import CarteProduit from '../components/CarteProduit';
 import FeuilleCommande from '../components/FeuilleCommande';
 import AlerteTaille from '../components/AlerteTaille';
+import { articleVu } from '../pixel';
 import { Erreur } from './Accueil';
 import { IcoBulle, IcoCoeur, IcoMoins, IcoPartager, IcoPlus, IcoRetour } from '../components/Icones';
 import { gnf, ouvrirDiscussion } from '../utils';
@@ -27,7 +28,7 @@ export default function Produit() {
 
   const p = produit.donnees;
   useEffect(() => { setIv(0); setTailleId(null); setQte(1); setEpuiseeId(null); }, [id]);
-  useEffect(() => { if (p) marquerVu(p.id); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (p) { marquerVu(p.id); articleVu(p); } }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setTailleId(null); setQte(1); setEpuiseeId(null); }, [iv]);
 
   const similaires = useMemo(() => {

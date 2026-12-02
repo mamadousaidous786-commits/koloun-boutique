@@ -1,3 +1,4 @@
+import { recherche } from '../pixel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api';
@@ -19,6 +20,7 @@ const sansAccents = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCas
 export default function Catalogue() {
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') || '');
+  useEffect(() => { const t = setTimeout(() => recherche(q), 1500); return () => clearTimeout(t); }, [q]); // Meta Pixel : recherche
   const cat = params.get('cat') || '';
   const [tri, setTri] = useState('recent');
   const [taille, setTaille] = useState('');

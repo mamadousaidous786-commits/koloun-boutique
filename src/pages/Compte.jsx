@@ -1,3 +1,4 @@
+import { inscription } from '../pixel';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
@@ -98,6 +99,7 @@ function Authentification() {
       const r = mode === 'inscription'
         ? await api.sInscrire({ nom: champs.nom.trim(), contact: champs.contact.trim(), mot_de_passe: champs.mdp, confirmation: champs.confirmation })
         : await api.seConnecter(champs.identifiant.trim(), champs.mdp);
+      if (mode === 'inscription') inscription('compte'); // Meta Pixel
       reussi(r);
     } catch (err) {
       setErreur(err.message);

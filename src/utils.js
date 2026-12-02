@@ -1,3 +1,4 @@
+import { contact } from './pixel';
 import { WHATSAPP, urlSite } from './config';
 
 export const gnf = (n) => `${Math.round(Number(n) || 0).toLocaleString('fr-FR')} GNF`;
@@ -59,6 +60,7 @@ export const messageDiscuter = (c) => `Bonjour Koloun Luxure 👋\nJ'ai une ques
 
 // Ouvre la discussion avec la boutique ; « envoi » part tout seul (carte produit, panier, texte) ou pré-remplit le message
 export function ouvrirDiscussion(naviguer, envoi = null) {
+  contact(); // Meta Pixel
   try { if (envoi) sessionStorage.setItem('kb_chat_envoi', JSON.stringify(envoi)); } catch { /* navigation privée */ }
   naviguer('/messages');
 }
