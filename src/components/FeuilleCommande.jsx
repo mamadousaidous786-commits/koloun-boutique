@@ -1,4 +1,4 @@
-import { commandeEnvoyee, debutCommande } from '../pixel';
+import { commandeEnvoyee, debutCommande, suiviMeta } from '../pixel';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
@@ -46,6 +46,7 @@ export default function FeuilleCommande({ ouverte, onFermer, lignes, onEnvoye })
     setEnvoi(true);
     try {
       const r = await api.creerCommande({
+        suivi: suiviMeta(), // Meta API Conversions
         client_nom: nom.trim(),
         client_telephone: tel.trim(),
         mode_livraison: mode,

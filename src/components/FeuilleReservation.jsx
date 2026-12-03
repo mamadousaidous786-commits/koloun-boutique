@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useBoutique } from '../store';
 import { gnf } from '../utils';
-import { reservationEnvoyee } from '../pixel';
+import { reservationEnvoyee, suiviMeta } from '../pixel';
 import { IcoFermer } from './Icones';
 
 // Réservation : le client (connecté) met des articles du stock de côté et passe les payer à la boutique.
@@ -44,6 +44,7 @@ export default function FeuilleReservation({ ouverte, onFermer, lignes }) {
     setEnvoi(true);
     try {
       const r = await api.reserver({
+        suivi: suiviMeta(), // Meta API Conversions
         lignes: stock.map((l) => ({ produit_taille_id: l.produit_taille_id, quantite: l.quantite })),
         articles: stock.map((l) => ({ nom: l.nom, taille: l.taille, quantite: l.quantite, prix: l.prix })), // mode démo
         image: stock[0]?.image,

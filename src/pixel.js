@@ -35,6 +35,16 @@ const valeur = (gnf) => ({ value: usd(gnf), currency: 'USD' });
 
 // Évite de compter deux fois la même page (React peut afficher deux fois de suite)
 let dernierePage = '';
+// Arrivée depuis une pub (lien avec fbclid) : on garde le clic pour la commande, même après navigation
+if (actif) {
+  try {
+    const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+    if (fbclid && !document.cookie.includes('_fbc=')) {
+      document.cookie = `_fbc=fb.1.${Date.now()}.${fbclid}; path=/; max-age=${90 * 24 * 3600}; SameSite=Lax`;
+    }
+  } catch { /* rien */ }
+}
+
 export function pageVue(chemin) {
   if (chemin === dernierePage) return;
   dernierePage = chemin;
@@ -74,3 +84,10 @@ export function recherche(terme) {
 
 export const contact = () => envoyer('track', 'Contact');
 export const inscription = (methode) => envoyer('track', 'CompleteRegistration', { status: true, content_name: methode });
+
+// Pour l'API Conversions (serveur) : cookies du pixel et page, envoyés avec la commande / réservation
+const cookie = (nom) => (typeof document === 'undefined' ? undefined : document.cookie.split('; ').find((c) => c.startsWith(`${nom}=`))?.slice(nom.length + 1));
+export function suiviMeta() {
+  if (!actif) return undefined;
+  return { fbp: cookie('_fbp'), fbc: cookie('_fbc'), url: window.location.href };
+}
