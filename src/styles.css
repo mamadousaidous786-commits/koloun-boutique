@@ -191,6 +191,7 @@ main { min-height: 70vh; }
 .intro { max-width: 60ch; color: var(--doux); font-size: 16px; }
 .vide { text-align: center; padding-top: calc(var(--entete) + 48px); display: grid; justify-items: center; gap: 14px; }
 .vide p { max-width: 42ch; color: var(--doux); }
+.actions-vide { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .vide-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .vide-texte { color: var(--doux); padding: 24px 0; text-align: center; }
 .erreur { color: var(--alerte); font-weight: 600; font-size: 14px; }

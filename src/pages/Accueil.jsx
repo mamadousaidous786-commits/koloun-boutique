@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import useCharger from '../useCharger';
 import { useBoutique } from '../store';
@@ -34,8 +34,12 @@ export default function Accueil() {
   const infos = useCharger(() => api.infos(), []);
   const speciales = useCharger(() => api.speciales(), []);
   const { vus } = useBoutique();
-  const [cat, setCat] = useState('');
-  const [nbVisibles, setNbVisibles] = useState(12);
+  // Catégorie dans l'adresse (?cat=…) : en revenant d'un article, on retrouve la même catégorie
+  const [params, setParams] = useSearchParams();
+  const cat = params.get('cat') || '';
+  const setCat = (c) => { const p = new URLSearchParams(params); if (c) p.set('cat', c); else p.delete('cat'); setParams(p, { replace: true }); };
+  const [nbVisibles, setNbVisiblesBrut] = useState(() => Number(sessionStorage.getItem('kb_accueil_nb')) || 12);
+  const setNbVisibles = (f) => setNbVisiblesBrut((n) => { const v = typeof f === 'function' ? f(n) : f; try { sessionStorage.setItem('kb_accueil_nb', v); } catch { /* rien */ } return v; });
 
   const liste = useMemo(() => (tout.donnees || []).filter((p) => !cat || p.categorie === cat), [tout.donnees, cat]);
   const recents = useMemo(() => vus.map((id) => (tout.donnees || []).find((p) => p.id === id)).filter(Boolean).slice(0, 8), [vus, tout.donnees]);

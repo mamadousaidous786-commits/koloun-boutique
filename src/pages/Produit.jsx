@@ -71,7 +71,7 @@ export default function Produit() {
 
   return (
     <div className="page page-produit">
-      <button type="button" className="retour" onClick={() => (window.history.length > 1 ? naviguer(-1) : naviguer('/catalogue'))}><IcoRetour width="18" height="18" /> Retour</button>
+      <button type="button" className="retour" onClick={() => (window.history.state?.idx > 0 ? naviguer(-1) : naviguer('/catalogue'))}><IcoRetour width="18" height="18" /> Retour</button>
 
       <div className="fiche">
         <Vue3D images={p.variantes.map((v) => v.image)} index={iv} onChange={setIv} alt={p.nom} />

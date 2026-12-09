@@ -19,13 +19,18 @@ const sansAccents = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCas
 
 export default function Catalogue() {
   const [params, setParams] = useSearchParams();
-  const [q, setQ] = useState(params.get('q') || '');
+  const [q, setQ] = useState(() => params.get('q') ?? (() => { try { return JSON.parse(sessionStorage.getItem('kb_catalogue') || '{}').q || ''; } catch { return ''; } })());
   useEffect(() => { const t = setTimeout(() => recherche(q), 1500); return () => clearTimeout(t); }, [q]); // Meta Pixel : recherche
   const cat = params.get('cat') || '';
-  const [tri, setTri] = useState('recent');
-  const [taille, setTaille] = useState('');
-  const [prixMax, setPrixMax] = useState('');
-  const [enStock, setEnStock] = useState(false);
+  // Filtres gardés pendant la visite : en revenant d'un article, on les retrouve
+  const memo = (() => { try { return JSON.parse(sessionStorage.getItem('kb_catalogue') || '{}'); } catch { return {}; } })();
+  const [tri, setTri] = useState(memo.tri || 'recent');
+  const [taille, setTaille] = useState(memo.taille || '');
+  const [prixMax, setPrixMax] = useState(memo.prixMax || '');
+  const [enStock, setEnStock] = useState(!!memo.enStock);
+  useEffect(() => {
+    try { sessionStorage.setItem('kb_catalogue', JSON.stringify({ tri, taille, prixMax, enStock, q })); } catch { /* rien */ }
+  }, [tri, taille, prixMax, enStock, q]);
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const champ = useRef(null);
 

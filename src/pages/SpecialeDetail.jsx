@@ -72,7 +72,7 @@ export default function SpecialeDetail() {
 
   return (
     <div className="page page-produit">
-      <button type="button" className="retour" onClick={() => (window.history.length > 1 ? naviguer(-1) : naviguer('/commande-speciale'))}><IcoRetour width="18" height="18" /> Retour</button>
+      <button type="button" className="retour" onClick={() => (window.history.state?.idx > 0 ? naviguer(-1) : naviguer('/commande-speciale'))}><IcoRetour width="18" height="18" /> Retour</button>
 
       <div className="fiche">
         <Vue3D images={s.images.length ? s.images : [null]} index={img} onChange={setImg} alt={s.nom} />
