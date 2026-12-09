@@ -54,7 +54,7 @@ function RemonterEnHaut() {
       let essais = 0; let fini = false;
       const essayer = () => {
         if (fini) return;
-        window.scrollTo(0, y);
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' }); // sans glissement : on y est directement
         if (Math.abs(window.scrollY - y) > 2 && essais++ < 60) setTimeout(essayer, 50); // attend que la page soit remplie
       };
       essayer();
@@ -63,7 +63,7 @@ function RemonterEnHaut() {
       window.addEventListener('wheel', arreter, { once: true, passive: true });
       return () => { fini = true; window.removeEventListener('touchstart', arreter); window.removeEventListener('wheel', arreter); };
     }
-    if (type === 'PUSH') window.scrollTo(0, 0);
+    if (type === 'PUSH') window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     return undefined;
   }, [loc.key]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
