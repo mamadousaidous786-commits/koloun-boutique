@@ -16,7 +16,7 @@ const jour = (d) => {
   if (x.toDateString() === hier.toDateString()) return 'Hier';
   return x.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 };
-const STATUTS_RESA = { a_confirmer: 'À confirmer', en_attente: 'Mise de côté', retiree: 'Retirée', annulee: 'Annulée' };
+const STATUTS_RESA = { a_confirmer: 'À confirmer', en_attente: 'Mise de côté', en_livraison: 'En livraison', retiree: 'Retirée', annulee: 'Annulée' };
 
 // Photo réduite avant l'envoi (plus rapide sur la 3G/4G)
 async function reduire(fichier) {

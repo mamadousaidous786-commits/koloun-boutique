@@ -183,6 +183,7 @@ function Authentification() {
 const STATUTS_RESA = {
   a_confirmer: 'En attente de confirmation',
   en_attente: 'Confirmée · mise de côté',
+  en_livraison: 'En cours de livraison',
   retiree: 'Retirée',
   annulee: 'Annulée',
 };

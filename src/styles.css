@@ -687,6 +687,7 @@ main { min-height: 70vh; }
 .statut-resa-a_confirmer { background: #fdf3dc; color: #7a5a12; }
 .statut-resa-en_attente { background: #e3f1e8; color: var(--succes); }
 .statut-resa-retiree { background: var(--noir); color: var(--or-clair); }
+.statut-resa-en_livraison { background: #efe9ff; color: #5b3bb5; }
 .statut-resa-annulee { background: #f8e3e1; color: var(--alerte); }
 .lien-annuler { justify-self: start; background: none; border: 0; padding: 4px 0; color: var(--alerte); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; }
 .resa-client .statut { justify-self: start; }
